@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YELINHA 1000 — Chapter 2 | Regulatory Framework & Certification Basis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+
+  :root {
+    --ink:      #0A0E1A;
+    --sky:      #0D1F3C;
+    --horizon:  #1A3A6B;
+    --accent:   #00C8FF;
+    --gold:     #FFD060;
+    --violet:   #A78BFA;
+    --green:    #34D399;
+    --red:      #F87171;
+    --carbon:   #1C1C2E;
+    --surface:  #111827;
+    --muted:    #6B7A99;
+    --text:     #CDD6F4;
+    --white:    #F0F4FF;
+    --rule:     rgba(0,200,255,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.78;
+    overflow-x: hidden;
+  }
+
+  /* ── CHAPTER HEADER ── */
+  .ch-header {
+    min-height: 52vh;
+    background:
+      radial-gradient(ellipse 70% 80% at 20% 50%, rgba(167,139,250,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(0,200,255,0.12) 0%, transparent 60%),
+      linear-gradient(160deg, #020510 0%, #0A0E1A 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 48px 52px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* scale pattern background */
+  .ch-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,200,255,0.04) 0 1px, transparent 1px 80px),
+      repeating-linear-gradient(90deg, rgba(0,200,255,0.04) 0 1px, transparent 1px 80px);
+    pointer-events: none;
+  }
+
+  .ch-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .22em;
+    color: var(--violet);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ch-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 900;
+    color: rgba(167,139,250,0.08);
+    line-height: 1;
+    position: absolute;
+    right: 48px; bottom: 24px;
+    letter-spacing: -.02em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ch-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ch-title span { color: var(--violet); }
+
+  .ch-subtitle {
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ch-badge {
+    position: absolute;
+    top: 32px; right: 48px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: .6rem;
+    letter-spacing: .16em;
+    color: var(--violet);
+    border: 1px solid rgba(167,139,250,0.25);
+    padding: 7px 14px;
+    background: rgba(167,139,250,0.05);
+  }
+
+  /* ── BODY ── */
+  .book-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 72px 36px;
+  }
+
+  .section { margin-bottom: 76px; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .22em;
+    color: var(--violet);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.15rem, 2.8vw, 1.75rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--gold);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin: 36px 0 12px;
+  }
+
+  h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: .88rem;
+    color: var(--accent);
+    margin: 24px 0 8px;
+  }
+
+  p { margin-bottom: 18px; font-size: .93rem; }
+
+  /* ── REGULATION MATRIX ── */
+  .reg-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin: 32px 0;
+  }
+
+  .reg-card {
+    background: var(--surface);
+    padding: 26px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reg-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .reg-card.easa::after   { background: linear-gradient(90deg, var(--accent), transparent); }
+  .reg-card.faa::after    { background: linear-gradient(90deg, var(--gold), transparent); }
+  .reg-card.special::after{ background: linear-gradient(90deg, var(--violet), transparent); }
+  .reg-card.icao::after   { background: linear-gradient(90deg, var(--green), transparent); }
+
+  .reg-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .reg-card.easa    .reg-tag { color: var(--accent); }
+  .reg-card.faa     .reg-tag { color: var(--gold); }
+  .reg-card.special .reg-tag { color: var(--violet); }
+  .reg-card.icao    .reg-tag { color: var(--green); }
+
+  .reg-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .reg-desc {
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── COMPLIANCE TABLE ── */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: .8rem;
+  }
+
+  .spec-table thead tr { border-bottom: 1px solid var(--violet); }
+
+  .spec-table th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--violet);
+    letter-spacing: .1em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: .64rem;
+    text-transform: uppercase;
+  }
+
+  .spec-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+    font-family: 'Inter', sans-serif;
+    font-size: .8rem;
+  }
+
+  .spec-table td:first-child {
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    white-space: nowrap;
+    width: 22%;
+  }
+
+  .spec-table td:nth-child(2) {
+    color: var(--text);
+    width: 38%;
+  }
+
+  .spec-table td:nth-child(3) {
+    width: 40%;
+  }
+
+  .spec-table tr:hover td { background: rgba(167,139,250,0.04); }
+
+  .pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem;
+    letter-spacing: .1em;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .pill.std    { background: rgba(0,200,255,0.12);  color: var(--accent); border: 1px solid rgba(0,200,255,0.25); }
+  .pill.sc     { background: rgba(167,139,250,0.12); color: var(--violet); border: 1px solid rgba(167,139,250,0.25); }
+  .pill.novel  { background: rgba(248,113,113,0.1);  color: var(--red);    border: 1px solid rgba(248,113,113,0.25); }
+  .pill.alt    { background: rgba(255,208,96,0.1);   color: var(--gold);   border: 1px solid rgba(255,208,96,0.25); }
+  .pill.acc    { background: rgba(52,211,153,0.1);   color: var(--green);  border: 1px solid rgba(52,211,153,0.25); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 3px solid var(--violet);
+    background: rgba(167,139,250,0.05);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 32px 0;
+  }
+
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .18em;
+    color: var(--violet);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .callout p { margin: 0; font-size: .88rem; }
+  .callout p + p { margin-top: 10px; }
+
+  .callout.accent { border-left-color: var(--accent); background: rgba(0,200,255,0.05); }
+  .callout.accent .callout-label { color: var(--accent); }
+
+  .callout.gold { border-left-color: var(--gold); background: rgba(255,208,96,0.05); }
+  .callout.gold .callout-label { color: var(--gold); }
+
+  .callout.red { border-left-color: var(--red); background: rgba(248,113,113,0.05); }
+  .callout.red .callout-label { color: var(--red); }
+
+  /* ── SPECIAL CONDITIONS FLOW ── */
+  .sc-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .sc-flow::before {
+    content: '';
+    position: absolute;
+    left: 18px; top: 18px; bottom: 18px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--violet), rgba(167,139,250,0.1));
+  }
+
+  .sc-step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 0 0 32px 0;
+    padding-left: 48px;
+    position: relative;
+  }
+
+  .sc-dot {
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--carbon);
+    border: 2px solid var(--violet);
+    box-shadow: 0 0 8px rgba(167,139,250,0.4);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .sc-step-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .sc-step-body {
+    font-size: .83rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── CERT GATE TIMELINE ── */
+  .cert-gates {
+    margin: 36px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 24px;
+  }
+
+  .gate-year {
+    font-family: 'Orbitron', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: right;
+    padding: 14px 0 0;
+    white-space: nowrap;
+  }
+
+  .gate-bar {
+    border-left: 1px solid var(--rule);
+    padding: 14px 0 14px 20px;
+    position: relative;
+  }
+
+  .gate-bar::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 20px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .gate-title {
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .gate-desc {
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── MEANS OF COMPLIANCE VISUAL ── */
+  .moc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 32px 0;
+  }
+
+  .moc-item {
+    background: var(--surface);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .moc-code {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .moc-name {
+    font-size: .72rem;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .moc-desc {
+    font-size: .68rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .chapter-footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .64rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+
+  .footer-next { color: var(--violet); text-align: right; }
+
+  @media (max-width: 640px) {
+    .ch-header { padding: 48px 24px 40px; }
+    .ch-badge { display: none; }
+    .book-body { padding: 48px 20px; }
+    .moc-grid { grid-template-columns: 1fr 1fr; }
+    .cert-gates { grid-template-columns: 1fr; }
+    .gate-year { text-align: left; padding-top: 0; }
+    .chapter-footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     CHAPTER HEADER
+══════════════════════════════════════════════ -->
+<header class="ch-header">
+  <div class="ch-badge">CHAPTER 02 / 60</div>
+  <div class="ch-number">02</div>
+
+  <p class="ch-eyebrow">Part A — Program Foundation &nbsp;·&nbsp; Regulatory Affairs</p>
+
+  <h1 class="ch-title">Regulatory Framework &<br><span>Certification Basis</span></h1>
+
+  <p class="ch-subtitle">
+    EASA CS-25 &nbsp;·&nbsp; FAA FAR Part 25 &nbsp;·&nbsp; Special Conditions — Autonomous Operations &nbsp;·&nbsp; Means of Compliance &nbsp;·&nbsp; Certification Plan Overview
+  </p>
+</header>
+
+
+<!-- ══════════════════════════════════════════════
+     BOOK BODY
+══════════════════════════════════════════════ -->
+<main class="book-body">
+
+  <!-- §2.0 Introduction -->
+  <section class="section">
+    <p class="section-label">§ 2.0</p>
+    <h2>Introduction — Why Certification Is the Critical Path</h2>
+
+    <p>
+      Every engineering decision made on the Yelinha 1000 program is ultimately constrained by one boundary condition: the aircraft must receive a Type Certificate from the European Union Aviation Safety Agency (EASA) and a validated Type Certificate from the United States Federal Aviation Administration (FAA) before it can enter commercial service. These certificates are not administrative formalities. They represent the culmination of a structured, evidence-based demonstration that every aspect of the aircraft's design — its structure, its systems, its software, its autonomy architecture — meets or exceeds the airworthiness standards that protect the travelling public.
+    </p>
+
+    <p>
+      The Yelinha 1000 program faces a certification challenge of unusual complexity. While the airframe structural concept — a carbon-composite wide-body — is well-precedented in the A350 and 787 families, the supervised autonomous flight management system (AFMS), the real-time Google Cloud flight-data streaming architecture, and the dual Starlink/Galileo connectivity platform represent genuinely novel design features for which no established means of compliance currently exist in the published regulatory framework. Defining those means of compliance, and doing so in close bilateral dialogue with EASA and the FAA, is the single most important regulatory task of the pre-first-flight phase.
+    </p>
+
+    <div class="callout red">
+      <p class="callout-label">Critical Programme Risk</p>
+      <p>Regulatory uncertainty around autonomous operations is the highest-rated programme risk on the Yelinha 1000 risk register. The certification strategy described in this chapter is designed to reduce that uncertainty to manageable levels through early and continuous engagement with EASA and the FAA, proactive submission of Special Conditions proposals, and the use of an extensive iron-bird and simulation campaign to build the evidence base before first flight.</p>
+    </div>
+
+    <p>
+      This chapter establishes the complete regulatory framework within which the Yelinha 1000 is designed and will be certified, identifies the specific regulatory areas requiring Special Conditions or Alternative Means of Compliance, and describes the top-level certification plan architecture. Detailed compliance matrices for each aircraft system are developed in the corresponding technical chapters (Parts B through G) and consolidated in Part H (Chapters 53–60).
+    </p>
+  </section>
+
+
+  <!-- §2.1 Primary Regulatory Authorities -->
+  <section class="section">
+    <p class="section-label">§ 2.1</p>
+    <h2>Primary Regulatory Authorities & Applicable Standards</h2>
+
+    <div class="reg-matrix">
+      <div class="reg-card easa">
+        <div class="reg-tag">Primary Authority</div>
+        <div class="reg-name">EASA<br>CS-25 Amendment 27</div>
+        <div class="reg-desc">Certification Specifications for Large Aeroplanes. Primary airworthiness standard. All structural, systems, propulsion, and flight performance requirements derive from CS-25. Amendment 27 is the applicable version; subsequent amendments will be assessed for applicability via the standard Design Change process.</div>
+      </div>
+      <div class="reg-card faa">
+        <div class="reg-tag">Validation Authority</div>
+        <div class="reg-name">FAA<br>FAR Part 25 Amdt. 25-149</div>
+        <div class="reg-desc">Federal Aviation Regulations Part 25, Airworthiness Standards for Transport Category Airplanes. FAA validation of the EASA Type Certificate will be conducted under the EASA–FAA Bilateral Aviation Safety Agreement (BASA) and associated Technical Implementation Procedures (TIP).</div>
+      </div>
+      <div class="reg-card special">
+        <div class="reg-tag">Novel Features</div>
+        <div class="reg-name">Special Conditions<br>& Issue Papers</div>
+        <div class="reg-desc">Where the Yelinha 1000's autonomous systems, connectivity architecture, and AI-driven maintenance algorithms exceed the scope of existing CS-25/FAR Part 25 rules, Special Conditions (SCs) will be developed jointly with EASA and FAA. A minimum of 7 SCs are anticipated at programme outset.</div>
+      </div>
+      <div class="reg-card icao">
+        <div class="reg-tag">International Framework</div>
+        <div class="reg-name">ICAO Annex 8<br>& Doc 9760</div>
+        <div class="reg-desc">ICAO Annex 8 (Airworthiness of Aircraft) establishes the international baseline. ICAO Doc 9760 (Airworthiness Manual) provides guidance on advanced technology certification. The AFMS autonomous operations concept will be coordinated with ICAO's evolving framework for autonomous commercial aviation.</div>
+      </div>
+    </div>
+
+    <h3>Supporting Standards & Technical Regulations</h3>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Standard</th>
+          <th>Title</th>
+          <th>Application on Yelinha 1000</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DO-178C</td>
+          <td>Software Considerations in Airborne Systems</td>
+          <td>All flight-critical AFMS and FBW software developed to Level A. Predictive maintenance software Level C/D depending on function criticality.</td>
+        </tr>
+        <tr>
+          <td>DO-254</td>
+          <td>Design Assurance for Airborne Electronic Hardware</td>
+          <td>All complex electronic hardware in AFMS, FBW actuator controllers, and avionics to Design Assurance Level (DAL) A.</td>
+        </tr>
+        <tr>
+          <td>DO-160G</td>
+          <td>Environmental Conditions and Test Procedures</td>
+          <td>All airborne equipment environmental qualification. Replaces MIL-STD-810 for civil certification.</td>
+        </tr>
+        <tr>
+          <td>ARP4754B</td>
+          <td>Guidelines for Development of Civil Aircraft & Systems</td>
+          <td>System development assurance process for AFMS, FBW, avionics, and all integrated systems.</td>
+        </tr>
+        <tr>
+          <td>ARP4761A</td>
+          <td>Safety Assessment Process for Civil Airborne Systems</td>
+          <td>Functional Hazard Assessment, System Safety Assessment, and Common Cause Analysis across all aircraft systems.</td>
+        </tr>
+        <tr>
+          <td>DO-326A / ED-202A</td>
+          <td>Airworthiness Security Process</td>
+          <td>Cybersecurity assurance for Starlink datalink, Galileo GNSS receiver, and Google Cloud streaming interface.</td>
+        </tr>
+        <tr>
+          <td>DO-356A / ED-204</td>
+          <td>Airworthiness Security Methods & Considerations</td>
+          <td>Security methods for threat assessment of all connected systems. Combined with DO-326A for full cybersecurity compliance.</td>
+        </tr>
+        <tr>
+          <td>CS-25 Subpart J</td>
+          <td>Takeoff & Landing — Autoland</td>
+          <td>Autonomous landing capability certified to CAT IIIc (zero-zero). Special Conditions required for fully autonomous go-around decision logic.</td>
+        </tr>
+        <tr>
+          <td>AC 25.1309-1B</td>
+          <td>System Design & Analysis (FAA Advisory Circular)</td>
+          <td>Probability targets for catastrophic failure conditions (≤10⁻⁹ per flight hour) applied to all AFMS safety-critical functions.</td>
+        </tr>
+        <tr>
+          <td>ED-12C / RTCA DO-178C</td>
+          <td>Software — European equivalent</td>
+          <td>EASA basis document; harmonised with DO-178C for dual-authority compliance.</td>
+        </tr>
+        <tr>
+          <td>EASA AI Roadmap 2.0</td>
+          <td>AI in Aviation — Trustworthiness Framework</td>
+          <td>AFMS machine-learning components must demonstrate level-of-involvement (LOI) and level-of-autonomy (LOA) compliance per the EASA AI concept paper series.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- §2.2 Special Conditions -->
+  <section class="section">
+    <p class="section-label">§ 2.2</p>
+    <h2>Special Conditions — Novel & Unusual Design Features</h2>
+
+    <p>
+      When an aircraft incorporates a novel or unusual design feature for which the existing airworthiness standards do not contain adequate or appropriate safety standards, the certifying authority issues Special Conditions that prescribe the additional safety standards required. The Yelinha 1000 program has identified seven primary areas requiring Special Conditions, reflecting the aircraft's status as the most advanced autonomous commercial transport yet submitted for civil certification.
+    </p>
+
+    <div class="callout accent">
+      <p class="callout-label">Regulatory Strategy Note</p>
+      <p>Special Conditions proposals will be submitted to EASA no later than Q3 2025 — 21 months before first flight. This early submission is deliberate: it allows sufficient time for the formal SC drafting and public comment process (typically 12–18 months) to be completed before the flight-test programme commences and before the Type Investigation is formally opened.</p>
+    </div>
+
+    <h3>Special Condition 1 — Supervised Autonomous Flight Management System (AFMS)</h3>
+    <p>
+      The AFMS constitutes the most significant regulatory novelty. Existing CS-25 and FAR Part 25 autopilot and flight director requirements (CS 25.1329, 25.1335) were written for systems that augment but do not replace pilot decision-making authority in the flight-critical loop. The AFMS, by contrast, continuously executes flight path management, systems management, fault response, and landing decisions in autonomous mode, with pilots providing supervisory oversight and retaining override authority. Special Condition SC-1 will establish: (a) the functional performance requirements for the AFMS, (b) the human-machine interface requirements for the supervisory crew, (c) the failure mode and effects analysis methodology for an AI-driven decision system, and (d) the crew alerting and takeover protocol requirements.
+    </p>
+
+    <h3>Special Condition 2 — Machine Learning in Flight-Critical Systems</h3>
+    <p>
+      The AFMS incorporates machine-learning inference engines for trajectory optimisation, weather avoidance, and fault detection. DO-178C and its assurance methodology were developed for deterministic software; machine-learning models are inherently probabilistic and trained rather than coded. SC-2 will define the assurance framework for ML components embedded in flight-critical systems, drawing on EASA's AI Concept Paper series (Levels 1 and 2) and the emerging EUROCAE WG-114 / RTCA SC-216 guidance for AI in aviation. Key requirements will include: training data governance, model performance guarantees across the operational envelope, runtime monitoring for out-of-distribution detection, and explainability requirements for AFMS decision outputs presented to the crew.
+    </p>
+
+    <h3>Special Condition 3 — Real-Time Airborne Cybersecurity (Starlink / Cloud Streaming)</h3>
+    <p>
+      The Yelinha 1000 is a permanently connected aircraft. Its Starlink datalink provides broadband connectivity for real-time flight data streaming to Google Cloud and for ground-based operational monitoring. This persistent connectivity introduces an attack surface that has no precedent in certified transport category aircraft. SC-3 will establish airworthiness cybersecurity requirements beyond those currently addressed in DO-326A/ED-202A, specifically addressing: (a) the security partition between passenger entertainment networks and safety-critical aircraft networks, (b) integrity verification of data received from the ground over Starlink, (c) intrusion detection and automatic isolation protocols, and (d) the continued airworthiness implications of over-the-air software update capability.
+    </p>
+
+    <h3>Special Condition 4 — Galileo High-Accuracy Service for Autonomous Approach</h3>
+    <p>
+      The Yelinha 1000 uses Galileo's High Accuracy Service (HAS) and Open Service (OS) alongside GPS for all navigation and autonomous approach operations. Existing instrument approach certification (CS AWO, CS-25 Subpart J) references ILS, MLS, and GPS/SBAS. SC-4 will extend the compliance basis to include Galileo as an approved primary navigation source for CAT III autonomous approaches, define the integrity monitoring requirements (RAIM, ARAIM) at the Galileo signal level, and address the GPS/Galileo hybrid constellation fault model.
+    </p>
+
+    <h3>Special Condition 5 — Solid-State Battery Emergency Power Systems</h3>
+    <p>
+      The two battery packs installed on the Yelinha 1000 employ advanced lithium-ion and solid-state cell technology substantially exceeding the energy density of the nickel-cadmium and sealed lead-acid batteries addressed by CS 25.1353. SC-5 will establish flammability, thermal runaway containment, and emergency power availability requirements appropriate to the chemistry and capacity of the installed battery systems, drawing on lessons from the Boeing 787 lithium-ion battery certification experience and subsequent Special Conditions issued under FAA and EASA oversight.
+    </p>
+
+    <h3>Special Condition 6 — Predictive Maintenance Data Architecture</h3>
+    <p>
+      The Predictive Maintenance Management System (PMMS) uses on-board sensor data, streamed to Google Cloud and processed by machine-learning models, to generate maintenance recommendations that may adjust the aircraft's approved maintenance programme intervals. The regulatory framework for continued airworthiness (CS-25 Subpart H, Part M) assumes a fixed maintenance programme defined at certification. SC-6 will establish the regulatory basis for a data-driven, dynamically adjusted maintenance programme, including the approval process for model updates, the confidence threshold requirements for interval extension recommendations, and the continuing oversight obligations of the responsible Design Organisation.
+    </p>
+
+    <h3>Special Condition 7 — Fully Autonomous Rejected Takeoff & Go-Around Logic</h3>
+    <p>
+      Existing autoland and rejected takeoff regulations assume crew involvement in the decision to initiate these critical manoeuvres. The AFMS executes both decisions autonomously, with crew notification rather than crew initiation. SC-7 will define the decision logic requirements, failure probability targets, alert timing requirements, and override architecture for autonomous RTO and go-around initiation, ensuring that the autonomous decision probability targets achieve the same catastrophic-event probability floor (10⁻⁹ per flight hour) as pilot-initiated equivalents.
+    </p>
+  </section>
+
+
+  <!-- §2.3 Means of Compliance -->
+  <section class="section">
+    <p class="section-label">§ 2.3</p>
+    <h2>Means of Compliance (MOC)</h2>
+
+    <p>
+      Certification of each requirement — whether from CS-25, a Special Condition, or an Alternative Means of Compliance — must be demonstrated through one or more defined Means of Compliance. EASA and the FAA recognise the following MOC categories, each of which will be applied systematically across the Yelinha 1000 compliance matrix:
+    </p>
+
+    <div class="moc-grid">
+      <div class="moc-item">
+        <div class="moc-code">MOC 0</div>
+        <div class="moc-name">Statement of Compliance</div>
+        <div class="moc-desc">Design description demonstrating compliance by definition. Used for simple, self-evident requirements.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 1</div>
+        <div class="moc-name">Design Review</div>
+        <div class="moc-desc">Compliance through document review by authority. Engineering drawings, specifications, installation standards.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 2</div>
+        <div class="moc-name">Calculation / Analysis</div>
+        <div class="moc-desc">Mathematical, computational, or analytical demonstration. FEA, CFD, fault tree analysis, probability calculations.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 3</div>
+        <div class="moc-name">Safety Assessment</div>
+        <div class="moc-desc">FHA, PSSA, SSA, CCA per ARP4761A. Primary MOC for all catastrophic and hazardous failure conditions.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 4</div>
+        <div class="moc-name">Laboratory Testing</div>
+        <div class="moc-desc">Component and sub-system bench testing. DO-160G environmental testing. Iron-bird rig testing for integrated systems.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 5</div>
+        <div class="moc-name">Ground Testing</div>
+        <div class="moc-desc">Full-aircraft ground tests: static structural test, fatigue test, landing gear drop tests, engine ground runs, EMC tests.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 6</div>
+        <div class="moc-name">Flight Testing</div>
+        <div class="moc-desc">In-flight compliance demonstration. Performance, handling qualities, systems, autonomous operations, icing, loads.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 7</div>
+        <div class="moc-name">Simulator Testing</div>
+        <div class="moc-desc">Used for AFMS autonomous logic validation, crew alerting assessment, and non-normal procedure development prior to flight test.</div>
+      </div>
+      <div class="moc-item">
+        <div class="moc-code">MOC 8</div>
+        <div class="moc-name">Equipment Qualification</div>
+        <div class="moc-desc">TSO/ETSO authorisation for standard avionic LRUs. Specially designed equipment qualified under SC/AMC-specific protocols.</div>
+      </div>
+    </div>
+
+    <div class="callout accent">
+      <p class="callout-label">MOC Strategy for AFMS AI Components</p>
+      <p>Machine-learning inference components in the AFMS cannot be verified by conventional MOC 2 analysis alone, because their behaviour is determined by training data and learned parameters rather than explicit algorithms. The compliance strategy for these components will combine MOC 3 (safety assessment of the ML component's failure envelope), MOC 4 (exhaustive simulation testing across the operational envelope including edge cases), MOC 7 (iron-bird integration testing), and a novel MOC — designated MOC 9 (Operational Data Validation) — covering post-certification fleet monitoring to confirm in-service ML model performance against the certified performance envelope. MOC 9 is subject to SC-2 approval.</p>
+    </div>
+  </section>
+
+
+  <!-- §2.4 Certification Plan -->
+  <section class="section">
+    <p class="section-label">§ 2.4</p>
+    <h2>Certification Plan — Top-Level Gate Structure</h2>
+
+    <p>
+      The Yelinha 1000 certification plan is structured around six formal certification gates, each representing a major milestone in the bilateral EASA/FAA certification process. The plan is calibrated to achieve EASA Type Certificate issuance by Q2 2029 and FAA Validation by Q4 2029, enabling the first commercial delivery in Q1 2030.
+    </p>
+
+    <div class="cert-gates">
+      <div class="gate-year">Q3 2024</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 1 — Pre-Application Meeting (PAM)</div>
+        <div class="gate-desc">Formal programme introduction to EASA Flight Standards Directorate and FAA Aircraft Certification Service. Yelinha presents the Type Design Concept, Novel Features List, proposed Special Conditions, and draft Certification Plan. Authorities confirm the applicable certification basis and identify their review focus areas.</div>
+      </div>
+
+      <div class="gate-year">Q2 2025</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 2 — Certification Basis Agreement</div>
+        <div class="gate-desc">EASA and FAA formally agree the certification basis document, including all Special Conditions, Equivalent Safety Findings (ESF), and Alternative Means of Compliance (AMC). Compliance Checklist issued. Issue Papers opened for novel-feature areas. Certification Programme agreed including flight-test witnessing plan.</div>
+      </div>
+
+      <div class="gate-year">Q4 2025</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 3 — Preliminary Design Review (PDR) with Authority</div>
+        <div class="gate-desc">Major design reviews conducted with EASA DAN (Delegation Authorisation Notice) holders and FAA Designees. Structural sizing substantiation, FBW architecture, AFMS system safety assessment (PSSA), and cybersecurity threat model reviewed. Compliance finding plan issued for all CS-25 requirements.</div>
+      </div>
+
+      <div class="gate-year">Q2 2026</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 4 — Critical Design Review (CDR) with Authority</div>
+        <div class="gate-desc">All major design decisions frozen and reviewed. Iron-bird test programme results submitted. DO-178C Level A software plans approved. Ground test programme agreed. First formal compliance findings issued for requirements demonstrated by analysis and design review (MOC 0, 1, 2). Type Investigation formally opened by EASA.</div>
+      </div>
+
+      <div class="gate-year">MAY 2027</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 5 — First Flight Authorisation (FFA)</div>
+        <div class="gate-desc">EASA issues Permit to Fly for MSN001. Prerequisites: successful completion of all mandatory ground tests (static test to 67% limit load, landing gear drop tests, engine ground runs, taxi trials), satisfactory review of flight envelope expansion plan, AFMS operating in advisory mode only for first-flight sorties. FAA Observer present for all first-flight sorties.</div>
+      </div>
+
+      <div class="gate-year">Q2 2029</div>
+      <div class="gate-bar">
+        <div class="gate-title">Gate 6 — Type Certificate Issuance</div>
+        <div class="gate-desc">EASA issues Type Certificate for Yelinha 1000 following satisfactory completion of the 3,200-hour flight-test programme, all ground tests, all software and hardware qualification activities, and authority witness of autonomous operations demonstrations. FAA Validation TC follows within 6 months under BASA/TIP procedure.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- §2.5 Autonomous Ops Regulatory Pathway -->
+  <section class="section">
+    <p class="section-label">§ 2.5</p>
+    <h2>Regulatory Pathway for Supervised Autonomous Operations</h2>
+
+    <p>
+      The certification of supervised autonomous flight operations is the most technically and regulatorily novel aspect of the Yelinha 1000 programme. There is no existing approved model in civil aviation for a transport category aircraft operating in continuous autonomous mode with crew in a supervisory — rather than primary executive — role. The following pathway has been developed in consultation with EASA's Emerging Technologies and Innovation (ETI) team and the FAA's Aviation Safety Management System.
+    </p>
+
+    <div class="sc-flow">
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 1 — Define the Automation Level Precisely</div>
+          <div class="sc-step-body">The AFMS is classified at SAE Level 4 conditional automation (adapted from ground vehicle taxonomy for aviation context): the system performs all flight tasks within its operational design domain (ODD) without pilot input, but the crew retains immediate override authority and the system autonomously manages all failures that occur within the ODD. Operations outside the ODD (e.g. declared AFMS system failure) revert to conventional crew-managed flight. This precise definition is the anchor for all Special Condition requirements.</div>
+        </div>
+      </div>
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 2 — Define the Operational Design Domain (ODD)</div>
+          <div class="sc-step-body">The ODD defines the conditions within which autonomous operations are approved. Initial ODD for entry into service: IFR operations in all weather categories including CAT IIIc autoland; cruise at FL200–FL430; approved routes with Starlink connectivity available; all standard departure and arrival procedures at ODD-listed airports. Operations outside the ODD (e.g., loss of AFMS, loss of connectivity, declared emergency) immediately transfer full authority to the crew.</div>
+        </div>
+      </div>
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 3 — Establish Functional Hazard Assessment for Autonomous Failures</div>
+          <div class="sc-step-body">A comprehensive Functional Hazard Assessment (FHA) is conducted for all autonomous decision functions, applying the ARP4761A methodology. Autonomous functions classified as safety-critical (e.g., terrain avoidance, autonomous RTO decision, autonomous go-around) must achieve failure probability ≤10⁻⁹ per flight hour. The FHA drives system architecture redundancy requirements — all safety-critical AFMS functions use quadruplex redundant processing channels with independent power supplies and cross-monitoring.</div>
+        </div>
+      </div>
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 4 — Validate via Simulation Before Flight</div>
+          <div class="sc-step-body">The entire AFMS decision logic is validated on the iron-bird rig and Level D full-flight simulator before any autonomous functionality is activated in the flight test aircraft. A minimum of 10,000 simulated flight hours across the ODD — including 2,000 hours of degraded-mode and out-of-ODD edge cases — must be completed before the first autonomous approach is attempted in flight test. Simulation results form a primary evidence base for SC-1 compliance.</div>
+        </div>
+      </div>
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 5 — Incremental In-Flight Activation of Autonomous Functions</div>
+          <div class="sc-step-body">Autonomous functions are activated incrementally during the flight-test programme. The activation sequence is: (1) advisory mode only — AFMS recommends, crew executes (first 200 flight hours); (2) autonomous cruise — AFMS manages cruise phase, crew supervises (200–600 hours); (3) autonomous departure and arrival — AFMS manages SID/STAR, crew supervises (600–1,200 hours); (4) full autonomous operations including CAT IIIc autoland and autonomous RTO (1,200–3,200 hours, with authority witnessing from hour 2,000 onward).</div>
+        </div>
+      </div>
+
+      <div class="sc-step">
+        <div class="sc-dot"></div>
+        <div>
+          <div class="sc-step-title">Step 6 — Crew Training & Licensing Coordination</div>
+          <div class="sc-step-body">The two-pilot supervisory crew concept requires coordination with EASA Flight Crew Licensing (FCL) and FAA Airman Certification to define the type rating requirements, recency requirements, and proficiency check programme for Yelinha 1000 supervisory pilots. A new licence endorsement — Autonomous Aircraft Supervisor (AAS) — will be proposed, covering autonomous systems monitoring, AFMS failure mode recognition, ODD boundary management, and takeover authority procedures. Chapter 35 addresses crew training in full.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- §2.6 Compliance Status Overview -->
+  <section class="section">
+    <p class="section-label">§ 2.6</p>
+    <h2>Compliance Category Summary by System</h2>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>CS-25 / Special Condition</th>
+          <th>Compliance Status & MOC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Primary Structure (Fuselage)</td>
+          <td>CS 25.301–25.571</td>
+          <td><span class="pill std">STD</span> MOC 2 (FEA), MOC 5 (static/fatigue test), MOC 6 (loads flight test)</td>
+        </tr>
+        <tr>
+          <td>Wing Structure (787-9 adapted)</td>
+          <td>CS 25.301–25.571, 25.629 (flutter)</td>
+          <td><span class="pill std">STD</span> MOC 2 (CFD/FEA), MOC 4 (wind tunnel), MOC 5 (GVT), MOC 6 (flutter flight test)</td>
+        </tr>
+        <tr>
+          <td>Landing Gear (A350-9 derived)</td>
+          <td>CS 25.729–25.735</td>
+          <td><span class="pill std">STD</span> MOC 2, MOC 4 (drop test), MOC 5, MOC 6</td>
+        </tr>
+        <tr>
+          <td>Trent XWB-97 Integration</td>
+          <td>CS 25.901–25.993, CS-E</td>
+          <td><span class="pill std">STD</span> Existing Trent XWB-97 TCDS; installation-specific compliance via MOC 2, 4, 6</td>
+        </tr>
+        <tr>
+          <td>Digital Fly-By-Wire</td>
+          <td>CS 25.671–25.685, 25.1309</td>
+          <td><span class="pill std">STD</span> DO-178C Level A software; DO-254 DAL-A hardware; MOC 3, 4, 7</td>
+        </tr>
+        <tr>
+          <td>AFMS Autonomous System</td>
+          <td>CS 25.1329 + <strong>SC-1, SC-2</strong></td>
+          <td><span class="pill sc">SC</span> <span class="pill novel">NOVEL</span> MOC 3 (SSA), MOC 7 (simulator), MOC 6 (incremental flight test), MOC 9 (fleet monitoring)</td>
+        </tr>
+        <tr>
+          <td>Cybersecurity (Starlink/Cloud)</td>
+          <td>DO-326A + <strong>SC-3</strong></td>
+          <td><span class="pill sc">SC</span> MOC 1 (security architecture review), MOC 4 (penetration testing), MOC 3 (threat model SSA)</td>
+        </tr>
+        <tr>
+          <td>Galileo GNSS Navigation</td>
+          <td>CS AWO + <strong>SC-4</strong></td>
+          <td><span class="pill sc">SC</span> <span class="pill alt">AMC</span> MOC 2 (integrity analysis), MOC 6 (navigation accuracy flight test), ARAIM analysis</td>
+        </tr>
+        <tr>
+          <td>Battery Emergency Power</td>
+          <td>CS 25.1353 + <strong>SC-5</strong></td>
+          <td><span class="pill sc">SC</span> MOC 4 (thermal runaway test), MOC 5 (installation test), lessons from 787 Li-ion SC</td>
+        </tr>
+        <tr>
+          <td>Predictive Maintenance (PMMS)</td>
+          <td>CS 25 Subpart H + <strong>SC-6</strong></td>
+          <td><span class="pill sc">SC</span> <span class="pill novel">NOVEL</span> MOC 9 (fleet data validation); continued airworthiness framework per SC-6</td>
+        </tr>
+        <tr>
+          <td>Autonomous RTO / Go-Around</td>
+          <td>CS 25.109, CS AWO + <strong>SC-7</strong></td>
+          <td><span class="pill sc">SC</span> MOC 3 (10⁻⁹ probability target), MOC 7 (simulator), MOC 6 (witnessed flight test)</td>
+        </tr>
+        <tr>
+          <td>Glass Cockpit / Panoramic HUD</td>
+          <td>CS 25.1301, 25.1303, 25.1321</td>
+          <td><span class="pill std">STD</span> <span class="pill alt">AMC</span> ETSO/TSO for display units; HUD-specific AMC per CS-25 AMC 25.1322</td>
+        </tr>
+        <tr>
+          <td>CFRP Fuselage (80%)</td>
+          <td>CS 25.571, 25.603, 25.613</td>
+          <td><span class="pill std">STD</span> MOC 2 (damage tolerance analysis), MOC 4 (coupon/element/subcomponent test pyramid), MOC 5 (full-scale fatigue test)</td>
+        </tr>
+        <tr>
+          <td>Google Cloud FDR Streaming</td>
+          <td>CS 25.1459 + SC-3</td>
+          <td><span class="pill alt">AMC</span> <span class="pill sc">SC</span> On-board FDR fully compliant with CS 25.1459; cloud streaming treated as supplementary; DO-326A cybersecurity compliance required</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout gold">
+      <p class="callout-label">Compliance Finding Strategy</p>
+      <p>Requirements carrying <span class="pill novel" style="font-size:.65rem">NOVEL</span> status represent areas where no established compliance finding precedent exists. For these items, Yelinha will request early EASA Issue Papers and seek agreement on the compliance finding methodology before committing significant development resource. This avoids the programme risk of completing extensive test campaigns only to have the authority reject the compliance approach.</p>
+    </div>
+  </section>
+
+
+  <!-- §2.7 Key Regulatory Risks -->
+  <section class="section">
+    <p class="section-label">§ 2.7</p>
+    <h2>Key Regulatory Risks & Mitigations</h2>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Risk ID</th>
+          <th>Risk Description</th>
+          <th>Mitigation Strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>REG-01</td>
+          <td>EASA / FAA decline to accept SC-1 autonomous operations concept, requiring fundamental AFMS redesign</td>
+          <td>Pre-application engagement from 2023; EASA ETI involvement from programme outset; incremental SC submission strategy; AFMS architecture retains full crew takeover as reversionary baseline.</td>
+        </tr>
+        <tr>
+          <td>REG-02</td>
+          <td>ML model assurance framework (SC-2) not agreed before CDR, blocking AFMS software development</td>
+          <td>Yelinha participates in EUROCAE WG-114 and RTCA SC-216 to influence emerging standards; SC-2 proposal submitted 24 months before CDR; parallel development of deterministic fallback AFMS logic.</td>
+        </tr>
+        <tr>
+          <td>REG-03</td>
+          <td>Cybersecurity (SC-3) compliance rejected due to Starlink ground-segment security being outside Yelinha's direct control</td>
+          <td>Contractual security requirements flowed to SpaceX; hardware encryption at Starlink terminal; air-gap isolation between Starlink datalink and safety-critical aircraft networks verified by independent security authority.</td>
+        </tr>
+        <tr>
+          <td>REG-04</td>
+          <td>Crew licensing (AAS endorsement) not agreed by EASA FCL / FAA before EIS, blocking commercial operations</td>
+          <td>FCL/ACS engagement from 2025; pilot union and airline customer consultation from 2026; training device (FFS Level D) qualified 18 months before EIS to allow type rating programme development.</td>
+        </tr>
+        <tr>
+          <td>REG-05</td>
+          <td>Full-scale fatigue test on CFRP fuselage requires longer than planned, delaying TC issuance</td>
+          <td>Fatigue test article fabrication on critical path; accelerated test programme (3 lifetimes in 30 months); analysis-based fatigue life interim approval requested for initial fleet operations pending test completion.</td>
+        </tr>
+        <tr>
+          <td>REG-06</td>
+          <td>FAA validation delayed beyond 6 months due to BASA/TIP process friction on novel autonomous systems</td>
+          <td>FAA Observer programme from first flight; FAA Designee involvement in EASA Type Investigation from Gate 4; joint EASA–FAA working group proposed for SC-1 and SC-2 to enable parallel findings.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="chapter-footer">
+  <div>YELINHA 1000 &nbsp;·&nbsp; TECHNICAL DESIGN BOOK &nbsp;·&nbsp; CHAPTER 02 / 60</div>
+  <div class="footer-next">
+    NEXT → CHAPTER 03<br>
+    MARKET ANALYSIS & MISSION PROFILE
+  </div>
+</footer>
+
+</body>
+</html>
