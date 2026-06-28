@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YELINHA 1000 — Technical Design Book | Chapter 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+
+  :root {
+    --ink:        #0A0E1A;
+    --sky:        #0D1F3C;
+    --horizon:    #1A3A6B;
+    --accent:     #00C8FF;
+    --gold:       #FFD060;
+    --carbon:     #1C1C2E;
+    --surface:    #111827;
+    --muted:      #6B7A99;
+    --text:       #CDD6F4;
+    --white:      #F0F4FF;
+    --rule:       rgba(0,200,255,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,80,160,0.45) 0%, transparent 70%),
+      linear-gradient(180deg, #020510 0%, #0A0E1A 60%, #0A0E1A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* animated grid floor */
+  .cover::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 46%;
+    background:
+      linear-gradient(to bottom, transparent 0%, rgba(0,200,255,0.06) 100%),
+      repeating-linear-gradient(90deg, rgba(0,200,255,0.07) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(0deg,  rgba(0,200,255,0.07) 0 1px, transparent 1px 60px);
+    background-size: 60px 60px;
+    transform: perspective(600px) rotateX(55deg);
+    transform-origin: bottom center;
+  }
+
+  .cover-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: .85;
+  }
+
+  .cover-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3.2rem, 10vw, 8rem);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: .04em;
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(0,200,255,0.35);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-title span {
+    color: var(--accent);
+  }
+
+  .cover-sub {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: .12em;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-rule {
+    width: 320px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 36px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-meta strong { color: var(--accent); font-weight: 400; }
+
+  .chapter-badge {
+    position: absolute;
+    top: 36px; right: 36px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: .65rem;
+    letter-spacing: .16em;
+    color: var(--accent);
+    border: 1px solid var(--rule);
+    padding: 8px 16px;
+    border-radius: 2px;
+    background: rgba(0,200,255,0.04);
+  }
+
+  /* ── FUSELAGE SVG DIAGRAM ── */
+  .diagram-wrap {
+    background: var(--carbon);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 56px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diagram-wrap::after {
+    content: 'FIG. 1.1 — YELINHA 1000 PROFILE OVERVIEW';
+    position: absolute;
+    bottom: 18px; right: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .14em;
+    color: var(--muted);
+  }
+
+  .diagram-wrap svg {
+    max-width: 860px;
+    width: 100%;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .book-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 32px;
+  }
+
+  .section {
+    margin-bottom: 72px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin: 36px 0 12px;
+  }
+
+  p {
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+
+  /* ── SPEC TABLE ── */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+  }
+
+  .spec-table thead tr {
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .spec-table th {
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--accent);
+    letter-spacing: .12em;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: .66rem;
+  }
+
+  .spec-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .spec-table td:first-child {
+    color: var(--muted);
+    white-space: nowrap;
+    width: 36%;
+  }
+
+  .spec-table td strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .spec-table tr:hover td {
+    background: rgba(0,200,255,0.04);
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(0,200,255,0.05);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 32px 0;
+  }
+
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .callout p { margin: 0; font-size: .9rem; }
+
+  .callout.gold {
+    border-left-color: var(--gold);
+    background: rgba(255,208,96,0.05);
+  }
+  .callout.gold .callout-label { color: var(--gold); }
+
+  /* ── DNA GRID ── */
+  .dna-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin: 32px 0;
+  }
+
+  .dna-card {
+    background: var(--surface);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dna-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .dna-card:nth-child(2)::before { background: linear-gradient(90deg, var(--gold), transparent); }
+  .dna-card:nth-child(3)::before { background: linear-gradient(90deg, #A78BFA, transparent); }
+  .dna-card:nth-child(4)::before { background: linear-gradient(90deg, #34D399, transparent); }
+
+  .dna-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .dna-card:nth-child(2) .dna-source { color: var(--gold); }
+  .dna-card:nth-child(3) .dna-source { color: #A78BFA; }
+  .dna-card:nth-child(4) .dna-source { color: #34D399; }
+
+  .dna-part {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .dna-desc {
+    font-size: .8rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 32px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -32px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    color: var(--accent);
+    letter-spacing: .12em;
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: .88rem;
+    color: var(--text);
+  }
+
+  .tl-text strong { color: var(--white); }
+
+  /* ── FOOTER ── */
+  .chapter-footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 860px;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+
+  .footer-next {
+    color: var(--accent);
+    text-align: right;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .chapter-badge { display: none; }
+    .book-body { padding: 48px 20px; }
+    .chapter-footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="chapter-badge">CHAPTER 01 / 60</div>
+
+  <p class="cover-eyebrow">Technical Design Book &nbsp;·&nbsp; Confidential Engineering Document</p>
+
+  <h1 class="cover-title">YELINHA<span>1000</span></h1>
+  <p class="cover-sub">Next-Generation Autonomous Wide-Body Aircraft</p>
+
+  <div class="cover-rule"></div>
+
+  <div class="cover-meta">
+    <strong>CHAPTER I</strong><br>
+    Program Overview, Aircraft DNA & Design Philosophy<br><br>
+    First Flight Target &nbsp;·&nbsp; <strong>May 2027</strong><br>
+    First Delivery Target &nbsp;·&nbsp; <strong>2030</strong><br>
+    Certification Basis &nbsp;·&nbsp; EASA CS-25 / FAA FAR Part 25<br>
+    Classification &nbsp;·&nbsp; Wide-Body, Twin-Engine, Fully Autonomous (Supervised)
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FUSELAGE PROFILE DIAGRAM (SVG)
+══════════════════════════════════════════════ -->
+<div class="diagram-wrap">
+  <svg viewBox="0 0 860 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yelinha 1000 side-profile diagram">
+
+    <!-- grid lines -->
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,200,255,0.06)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="860" height="260" fill="url(#grid)"/>
+
+    <!-- fuselage (A350-9 shaped) -->
+    <path d="M80,128 C100,128 140,108 200,108 L680,108 C720,108 760,118 780,128 C760,138 720,148 680,148 L200,148 C140,148 100,148 80,128 Z"
+          fill="#1A3A6B" stroke="#00C8FF" stroke-width="1.2"/>
+
+    <!-- nose cone -->
+    <path d="M80,128 C70,128 40,132 18,128 C40,124 70,128 80,128 Z"
+          fill="#0D2A50" stroke="#00C8FF" stroke-width="1"/>
+
+    <!-- tail cone -->
+    <path d="M780,128 C800,124 840,122 852,128 C840,134 800,132 780,128 Z"
+          fill="#0D2A50" stroke="#00C8FF" stroke-width="1"/>
+
+    <!-- B787-9 style swept wing (left view) -->
+    <path d="M340,128 L260,210 L300,210 L380,148 Z"
+          fill="#0D1F3C" stroke="#FFD060" stroke-width="1.2"/>
+    <!-- wing upper line -->
+    <path d="M340,108 L260,204 L263,207 L340,128"
+          fill="none" stroke="#FFD060" stroke-width=".8" stroke-dasharray="4 3"/>
+
+    <!-- horizontal stabilizer (B787-9 style) -->
+    <path d="M760,128 L720,172 L736,172 L768,138 Z"
+          fill="#0D1F3C" stroke="#FFD060" stroke-width="1"/>
+
+    <!-- vertical tail -->
+    <path d="M770,108 L800,48 L812,50 L782,108 Z"
+          fill="#1A3A6B" stroke="#00C8FF" stroke-width="1"/>
+
+    <!-- engines (A350-1000 style) – 2 engines under wings -->
+    <!-- Engine 1 -->
+    <ellipse cx="310" cy="186" rx="24" ry="11" fill="#111827" stroke="#00C8FF" stroke-width="1"/>
+    <rect x="286" y="179" width="48" height="14" rx="7" fill="#111827" stroke="#00C8FF" stroke-width=".8"/>
+    <!-- Engine 2 (other side implied, shown faintly) -->
+    <ellipse cx="390" cy="193" rx="20" ry="9" fill="#0D1F3C" stroke="rgba(0,200,255,0.35)" stroke-width=".8"/>
+
+    <!-- cockpit windows -->
+    <rect x="48" y="119" width="18" height="9" rx="2" fill="#00C8FF" opacity=".5"/>
+    <rect x="34" y="122" width="12" height="6" rx="1" fill="#00C8FF" opacity=".3"/>
+
+    <!-- cabin windows strip -->
+    <g fill="none" stroke="#00C8FF" stroke-width=".8" opacity=".4">
+      <rect x="210" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="228" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="246" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="264" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="282" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="390" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="408" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="426" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="444" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="462" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="480" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="498" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="516" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="534" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="552" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="570" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="600" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="620" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="640" y="111" width="8" height="5" rx="1.5"/>
+      <rect x="660" y="111" width="8" height="5" rx="1.5"/>
+    </g>
+
+    <!-- landing gear -->
+    <line x1="400" y1="148" x2="400" y2="180" stroke="#00C8FF" stroke-width="1.2"/>
+    <line x1="388" y1="180" x2="412" y2="180" stroke="#00C8FF" stroke-width="1.4"/>
+    <line x1="240" y1="148" x2="240" y2="186" stroke="#00C8FF" stroke-width="1"/>
+    <line x1="228" y1="186" x2="252" y2="186" stroke="#00C8FF" stroke-width="1.4"/>
+
+    <!-- annotation lines -->
+    <line x1="430" y1="92" x2="430" y2="70" stroke="rgba(0,200,255,0.4)" stroke-width=".7" stroke-dasharray="3 2"/>
+    <text x="435" y="66" font-family="monospace" font-size="8" fill="#00C8FF" opacity=".8">A350-9 FUSELAGE</text>
+
+    <line x1="270" y1="210" x2="270" y2="232" stroke="rgba(255,208,96,0.5)" stroke-width=".7" stroke-dasharray="3 2"/>
+    <text x="208" y="244" font-family="monospace" font-size="8" fill="#FFD060" opacity=".9">B787-9 WINGS</text>
+
+    <line x1="726" y1="172" x2="726" y2="232" stroke="rgba(255,208,96,0.5)" stroke-width=".7" stroke-dasharray="3 2"/>
+    <text x="666" y="244" font-family="monospace" font-size="8" fill="#FFD060" opacity=".9">B787-9 H-STAB</text>
+
+    <line x1="315" y1="196" x2="315" y2="232" stroke="rgba(0,200,255,0.4)" stroke-width=".7" stroke-dasharray="3 2"/>
+    <text x="265" y="258" font-family="monospace" font-size="8" fill="#00C8FF" opacity=".8">A350-1000 ENGINE</text>
+
+    <!-- total length dimension -->
+    <line x1="18" y1="166" x2="852" y2="166" stroke="rgba(0,200,255,0.2)" stroke-width=".6"/>
+    <text x="420" y="175" font-family="monospace" font-size="7.5" fill="rgba(0,200,255,0.6)" text-anchor="middle">≈ 66.8 m OVERALL LENGTH</text>
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     BOOK BODY
+══════════════════════════════════════════════ -->
+<main class="book-body">
+
+  <!-- §1 – Introduction -->
+  <section class="section">
+    <p class="section-label">§ 1.0</p>
+    <h2>Program Introduction & Strategic Rationale</h2>
+
+    <p>
+      The <strong>Yelinha 1000</strong> is a next-generation, wide-body, twin-engine commercial transport aircraft designed from the ground up to bridge two fundamental imperatives of twenty-first century civil aviation: maximum operational safety through full-flight autonomy and radical sustainability through advanced structural and systems engineering. It is not an incremental update to an existing platform. It is a deliberate architectural synthesis — drawing the most aerodynamically and structurally proven elements from the Airbus A350 and Boeing 787 families, while introducing an entirely new systems stack built around digital intelligence, cloud connectivity, and autonomous decision-making.
+    </p>
+
+    <p>
+      The program emerges from a clear market gap. Airlines operating ultra-long-haul and high-density medium-to-long-haul routes require an aircraft that simultaneously offers the fuel efficiency of a carbon-fibre composite airframe, the passenger capacity of a 400-plus-seat twin-aisle, the operational economics of a high-bypass turbofan in the Rolls-Royce Trent XWB class, and the predictive reliability of a machine-learning-driven maintenance architecture. No existing aircraft fully satisfies all four criteria. The Yelinha 1000 is engineered to do so.
+    </p>
+
+    <div class="callout gold">
+      <p class="callout-label">Design Mandate</p>
+      <p>The Yelinha 1000 must be certifiable under EASA CS-25 and FAA FAR Part 25, achieve commercial entry into service no later than 2030, and demonstrate a 20% improvement in seat-mile fuel burn versus the A350-900 baseline while maintaining the highest autonomous-flight safety margins achievable under current regulatory frameworks.</p>
+    </div>
+
+    <p>
+      Critically, the aircraft does not attempt to replace pilots. Its autonomy architecture is designed as a supervised system: two fully trained, type-rated pilots occupy a digital, glass-cockpit flight deck and retain override authority at all times. The autonomous platform assumes all routine monitoring, envelope protection, trajectory optimisation, and fault management tasks, freeing the crew to focus exclusively on strategic decision-making, ATC coordination, and non-normal event management. This philosophy is central to the aircraft's certification strategy and its commercial positioning.
+    </p>
+  </section>
+
+
+  <!-- §2 – Aircraft DNA -->
+  <section class="section">
+    <p class="section-label">§ 1.1</p>
+    <h2>Aircraft DNA — The Hybrid Architecture</h2>
+
+    <p>
+      The Yelinha 1000's architecture is best understood as a deliberate genetic synthesis. Rather than designing a wholly novel airframe — an approach that introduces maximum technical and certification risk — the program harvests the most rigorously proven structural and aerodynamic sub-assemblies from the two most advanced composite widebodies in current service, the Airbus A350 XWB family and the Boeing 787 Dreamliner family, then integrates them with a new generation of systems, propulsion, and digital infrastructure.
+    </p>
+
+    <div class="dna-grid">
+      <div class="dna-card">
+        <div class="dna-source">SOURCE → AIRBUS A350-900</div>
+        <div class="dna-part">Fuselage & Landing Gear</div>
+        <div class="dna-desc">Full cross-section geometry, frame pitch, pressurisation schedule, and main/nose gear architecture from the A350-900, providing a proven 410-passenger twin-aisle cabin volume with 18-abreast maximum density.</div>
+      </div>
+      <div class="dna-card">
+        <div class="dna-source">SOURCE → BOEING 787-9</div>
+        <div class="dna-part">Wings, H-Stabiliser & Winglets</div>
+        <div class="dna-desc">The 787-9's high-aspect-ratio, raked-tip composite wing and one-piece horizontal stabiliser deliver best-in-class lift-to-drag ratio and outstanding flutter margin at Mach 0.85 cruise.</div>
+      </div>
+      <div class="dna-card">
+        <div class="dna-source">SOURCE → AIRBUS A350-1000</div>
+        <div class="dna-part">Propulsion: Trent XWB-97</div>
+        <div class="dna-desc">Twin Rolls-Royce Trent XWB-97 turbofans providing 97,000 lbf thrust each, the world's most efficient large turbofan in service, with full FADEC integration into the autonomous flight management system.</div>
+      </div>
+      <div class="dna-card">
+        <div class="dna-source">SOURCE → YELINHA OEM</div>
+        <div class="dna-part">Systems, Avionics & Autonomy</div>
+        <div class="dna-desc">Fully proprietary autonomous flight management, digital fly-by-wire, predictive maintenance AI, Starlink + Galileo dual-constellation connectivity, and 2× high-energy battery emergency power systems.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="callout-label">Design Note — Hybrid Integration Risk</p>
+      <p>Merging structural sub-assemblies from two different OEM families introduces non-trivial interface engineering challenges, particularly at the wing-to-fuselage junction (A350 fuselage cross-section vs. 787 wing root chord), the stabiliser attachment, and the landing gear bay geometry. Chapter 8 addresses the structural interface design in full detail, including finite element analysis results and junction fatigue life projections.</p>
+    </div>
+  </section>
+
+
+  <!-- §3 – Key Specifications -->
+  <section class="section">
+    <p class="section-label">§ 1.2</p>
+    <h2>Top-Level Aircraft Requirements (TLAR)</h2>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Value / Specification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Aircraft Designation</td><td><strong>Yelinha 1000</strong></td></tr>
+        <tr><td>Configuration</td><td><strong>Wide-body, twin-engine, twin-aisle</strong></td></tr>
+        <tr><td>Fuselage Origin</td><td>Airbus A350-900 cross-section & structure</td></tr>
+        <tr><td>Wing & H-Stab Origin</td><td>Boeing 787-9 aerodynamic geometry</td></tr>
+        <tr><td>Propulsion</td><td>2× Rolls-Royce Trent XWB-97 (97,000 lbf each)</td></tr>
+        <tr><td>Passenger Capacity</td><td>410 PAX — 2-class (Business + Economy)</td></tr>
+        <tr><td>Structural Material (Fuselage)</td><td>80% carbon-fibre reinforced polymer (CFRP)</td></tr>
+        <tr><td>Design Range</td><td>≈ 14,800 km (8,000 NM) at MTOW</td></tr>
+        <tr><td>Cruise Speed</td><td>Mach 0.85 (TAS ~905 km/h at FL390)</td></tr>
+        <tr><td>Max Cruising Altitude</td><td>FL430</td></tr>
+        <tr><td>MTOW (estimated)</td><td>~ 283,000 kg</td></tr>
+        <tr><td>OEW (estimated)</td><td>~ 142,000 kg</td></tr>
+        <tr><td>Emergency Power</td><td>2× High-Capacity Li-Ion / Solid-State Battery Packs</td></tr>
+        <tr><td>Flight Autonomy Level</td><td>SAE Level 4 — Supervised Autonomous (2 pilots)</td></tr>
+        <tr><td>Avionics Architecture</td><td>Full glass cockpit + 1× panoramic Glass HUD</td></tr>
+        <tr><td>Connectivity</td><td>Starlink LEO + Galileo GNSS (dual redundant)</td></tr>
+        <tr><td>Flight Data Recording</td><td>On-board FDR + Real-time streaming to Google Cloud</td></tr>
+        <tr><td>Fly-By-Wire System</td><td>Digital FBW — quadruplex redundant</td></tr>
+        <tr><td>First Flight</td><td>May 2027</td></tr>
+        <tr><td>Entry Into Service</td><td>2030</td></tr>
+        <tr><td>Certification Basis</td><td>EASA CS-25 Amdt. 27 / FAA FAR Part 25</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- §4 – Design Philosophy -->
+  <section class="section">
+    <p class="section-label">§ 1.3</p>
+    <h2>Design Philosophy — The Five Pillars</h2>
+
+    <h3>Pillar I — Structural Efficiency</h3>
+    <p>
+      An 80% CFRP fuselage is not merely a weight-reduction strategy. It is a fundamental redesign of the aircraft's structural DNA. Carbon-fibre composite eliminates the corrosion concerns endemic to aluminium fuselages, allows for a higher cabin pressure differential (enabling a cabin altitude of 6,000 ft at 43,000 ft cruise — superior to the 8,000 ft conventional standard), and dramatically reduces the number of structural frames required. The Yelinha 1000 fuselage barrel is designed as a series of large integrated composite panels, each cured in an autoclave of sufficient size to produce full-barrel sections, minimising the number of butt joints and associated fastener arrays.
+    </p>
+
+    <h3>Pillar II — Aerodynamic Optimisation</h3>
+    <p>
+      The selection of the Boeing 787-9 wing geometry was driven by computational fluid dynamics analysis demonstrating that its high-aspect-ratio, highly swept, raked-tip planform achieves a cruise lift-to-drag ratio of approximately 21:1 — among the highest of any commercial transport wing in service. The wing incorporates variable-camber control through morphing trailing-edge sections, an advancement over the 787's conventional flap system, allowing continuous optimisation of the lift distribution across the full flight envelope without discrete flap deflections during cruise.
+    </p>
+
+    <h3>Pillar III — Autonomous Systems Integration</h3>
+    <p>
+      The Yelinha 1000's autonomous flight management system (AFMS) is not an autopilot. It is a fully redundant, AI-driven decision-making platform that continuously monitors more than 10,000 sensor data streams in real time, fuses environmental, aircraft-state, and predictive-model data, and executes flight path, energy management, and systems control decisions at a cadence of 50 Hz. The AFMS is governed by a formal verification framework aligned with DO-178C Level A and DO-254 Level A standards, ensuring that all flight-critical software meets the highest determinism and fault-tolerance requirements in civil aviation.
+    </p>
+
+    <h3>Pillar IV — Connectivity & Data Intelligence</h3>
+    <p>
+      The aircraft operates as a permanently connected data node. Starlink's low-Earth-orbit constellation provides high-bandwidth, low-latency connectivity (target: 100 Mbps downlink, &lt;40 ms latency) for real-time flight data streaming, over-the-air software updates, and air-ground voice and data. Galileo's multi-constellation GNSS provides centimetre-accurate positioning for precision autonomous approaches and departure procedures. All flight data is encrypted and streamed in real time to a dedicated Yelinha Operations Data Centre hosted on Google Cloud, enabling both live operational monitoring and the continuous training of the aircraft's predictive maintenance models.
+    </p>
+
+    <h3>Pillar V — Lifecycle Economics</h3>
+    <p>
+      Predictive maintenance is the fifth pillar and perhaps the most transformative economically. By fusing on-board sensor data, historical fleet data, and physics-based degradation models, the Yelinha 1000's Predictive Maintenance Management System (PMMS) targets a 35% reduction in unscheduled maintenance events versus current-generation widebodies, a 20% reduction in scheduled heavy maintenance intervals, and a 15% improvement in aircraft-on-ground (AOG) recovery time. These metrics translate directly into airline operating economics — reducing cost-per-available-seat-kilometre (CASK) and maximising aircraft utilisation rates.
+    </p>
+  </section>
+
+
+  <!-- §5 – Program Timeline -->
+  <section class="section">
+    <p class="section-label">§ 1.4</p>
+    <h2>Program Development Timeline</h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2024</div>
+        <div class="tl-text"><strong>Concept Definition & Technology Selection.</strong> Aircraft DNA architecture frozen. Wing-fuselage junction analysis commenced. Engine selection confirmed (Trent XWB-97). Autonomy system architecture defined.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024 — 2025</div>
+        <div class="tl-text"><strong>Preliminary Design Review (PDR).</strong> Full aerodynamic model validated in CFD. Structural sizing completed for primary airframe. AFMS algorithm framework defined. Regulatory pre-application submitted to EASA & FAA.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2025 — 2026</div>
+        <div class="tl-text"><strong>Critical Design Review (CDR).</strong> All major system architectures frozen. Prototype fuselage barrel fabrication initiated. Iron-bird systems rig activated. Flight simulator commissioned for AFMS development.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Q1–Q2 2027</div>
+        <div class="tl-text"><strong>Aircraft Final Assembly.</strong> Prototype #1 (MSN001) final assembly completed. Ground vibration test (GVT) completed. Engine ground runs executed. Taxi trials begin April 2027.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">MAY 2027</div>
+        <div class="tl-text"><strong>First Flight — MSN001.</strong> Target duration 3.5 hours. Basic handling qualities, structural loads, and systems functionality assessed. AFMS operating in supervised advisory mode only.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2027 — 2029</div>
+        <div class="tl-text"><strong>Flight Test Campaign.</strong> 5 prototype aircraft engaged. 3,200 flight hours planned across performance, loads, systems, autonomous operations, and icing certification programmes.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2029 — 2030</div>
+        <div class="tl-text"><strong>Type Certificate & Entry Into Service.</strong> EASA Type Certificate targeted Q2 2029. FAA Validation Q4 2029. First commercial delivery Q1 2030.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- §6 – Book Road Map -->
+  <section class="section">
+    <p class="section-label">§ 1.5</p>
+    <h2>Book Road Map — 60 Chapters</h2>
+
+    <p>This technical design book is structured across 60 chapters organised into eight thematic parts. Each chapter provides engineering depth sufficient for a senior aerospace engineer to understand design decisions, verify compliance with applicable airworthiness standards, and trace the logical flow from requirement to implementation.</p>
+
+    <table class="spec-table">
+      <thead><tr><th>Part</th><th>Chapters</th><th>Subject</th></tr></thead>
+      <tbody>
+        <tr><td>Part A</td><td>01–06</td><td>Program overview, aircraft DNA, requirements baseline, market analysis, regulatory framework, design philosophy</td></tr>
+        <tr><td>Part B</td><td>07–16</td><td>Aerodynamics, wing design, fuselage design, empennage, landing gear, structural loads, materials & composites, fatigue & damage tolerance</td></tr>
+        <tr><td>Part C</td><td>17–22</td><td>Propulsion integration, Trent XWB-97 interface, FADEC, fuel systems, thrust management, engine health monitoring</td></tr>
+        <tr><td>Part D</td><td>23–30</td><td>Digital fly-by-wire, flight control laws, autonomous flight management system (AFMS), AI architecture, sensor fusion, envelope protection</td></tr>
+        <tr><td>Part E</td><td>31–38</td><td>Avionics, glass cockpit, panoramic HUD, pilot-machine interface, Starlink integration, Galileo GNSS, communication systems, cyber-security</td></tr>
+        <tr><td>Part F</td><td>39–46</td><td>Predictive maintenance algorithms, PMMS architecture, Google Cloud data infrastructure, fleet health monitoring, prognostic models</td></tr>
+        <tr><td>Part G</td><td>47–52</td><td>Cabin design, two-class configuration, passenger systems, emergency systems, battery power architecture, environmental control</td></tr>
+        <tr><td>Part H</td><td>53–60</td><td>Certification plan, EASA/FAA compliance matrix, flight test programme, autonomous operations regulatory strategy, first-flight readiness, entry into service plan</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p class="callout-label">Next Chapter Preview</p>
+      <p><strong>Chapter 2 — Regulatory Framework & Certification Basis:</strong> A detailed review of the airworthiness standards, special conditions, and means of compliance applicable to the Yelinha 1000, with particular attention to the novel regulatory territory introduced by the supervised autonomous flight architecture and the unprecedented data-streaming and cloud-integration systems.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="chapter-footer">
+  <div>YELINHA 1000 &nbsp;·&nbsp; TECHNICAL DESIGN BOOK &nbsp;·&nbsp; CHAPTER 01 / 60</div>
+  <div class="footer-next">
+    NEXT → CHAPTER 02<br>
+    REGULATORY FRAMEWORK & CERTIFICATION BASIS
+  </div>
+</footer>
+
+</body>
+</html>
